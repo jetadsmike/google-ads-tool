@@ -126,6 +126,8 @@
     .api-section label { color: #92400e; }
     .api-section input { background: white; border-color: #fcd34d; font-family: monospace; font-size: 12px; }
     .api-section .api-note { font-size: 11px; color: #b45309; margin-top: 5px; }
+    .api-saved { font-size: 11px; color: #15803d; margin-top: 5px; display: none; }
+    .clear-key { font-size: 11px; color: #b45309; cursor: pointer; text-decoration: underline; margin-left: 8px; }
 
     .generate-btn {
       width: 100%;
@@ -474,7 +476,8 @@
       <div class="api-section">
         <label for="apiKey">🔑 Claude API Key</label>
         <input type="password" id="apiKey" placeholder="sk-ant-api03-..." autocomplete="off"/>
-        <p class="api-note">Your key stays in your browser only — never stored or shared.</p>
+        <p class="api-saved" id="apiSavedMsg">✓ Key saved in your browser — <span class="clear-key" onclick="clearApiKey()">clear it</span></p>
+        <p class="api-note" id="apiNote">Your key is saved locally in your browser only — never sent anywhere else.</p>
       </div>
 
       <div class="campaign-name-field">
@@ -582,6 +585,23 @@
 </div>
 
 <script>
+  // Load saved API key on page load
+  (function() {
+    const saved = localStorage.getItem('claudeApiKey');
+    if (saved) {
+      document.getElementById('apiKey').value = saved;
+      document.getElementById('apiSavedMsg').style.display = 'block';
+      document.getElementById('apiNote').style.display = 'none';
+    }
+  })();
+
+  function clearApiKey() {
+    localStorage.removeItem('claudeApiKey');
+    document.getElementById('apiKey').value = '';
+    document.getElementById('apiSavedMsg').style.display = 'none';
+    document.getElementById('apiNote').style.display = 'block';
+  }
+
   // Init checkbox states
   document.querySelectorAll('.checkbox-item input:checked').forEach(cb => {
     cb.closest('.checkbox-item').classList.add('checked');
@@ -1045,6 +1065,10 @@ Keep keywords concise and relevant to ${city}. Include the city name naturally i
     const sellingPoints = getSelectedPoints();
 
     if (!_apiKey) { alert('Please enter your Claude API key.'); return; }
+    // Save key for next time
+    localStorage.setItem('claudeApiKey', _apiKey);
+    document.getElementById('apiSavedMsg').style.display = 'block';
+    document.getElementById('apiNote').style.display = 'none';
     if (!companyName || !serviceArea) { alert('Please enter a company name and service area.'); return; }
 
     const btn = document.getElementById('generateBtn');
