@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Roofing Google Ads Campaign Builder</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f0f2f5;
+      color: #1a1a2e;
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      color: white;
+      padding: 22px 32px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+    }
+    header .logo { font-size: 26px; }
+    header h1 { font-size: 19px; font-weight: 700; letter-spacing: -0.3px; }
+    header p { font-size: 12px; opacity: 0.6; margin-top: 2px; }
+    .badge {
+      margin-left: auto;
+      background: #4285f4;
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 20px;
+      display: grid;
+      grid-template-columns: 400px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08), 0 4px 20px rgba(0,0,0,0.05);
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #4285f4;
+      margin-bottom: 18px;
+    }
+
+    .form-group { margin-bottom: 16px; }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #444;
+      margin-bottom: 5px;
+    }
+    label span.hint { font-weight: 400; color: #999; margin-left: 4px; }
+
+    input[type="text"], input[type="password"], select, textarea {
+      width: 100%;
+      padding: 9px 13px;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 10px;
+      font-size: 13px;
+      color: #1a1a2e;
+      background: #fafafa;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: #4285f4;
+      box-shadow: 0 0 0 3px rgba(66,133,244,0.12);
+      background: white;
+    }
+
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 10px;
+      border: 1.5px solid #e8e8e8;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-size: 12px;
+      user-select: none;
+    }
+    .checkbox-item:hover { border-color: #4285f4; background: #f0f6ff; }
+    .checkbox-item input[type="checkbox"] { width: 14px; height: 14px; accent-color: #4285f4; flex-shrink: 0; }
+    .checkbox-item.checked { border-color: #4285f4; background: #f0f6ff; color: #1a73e8; font-weight: 600; }
+
+    .divider { border: none; border-top: 1px solid #f0f0f0; margin: 18px 0; }
+
+    .api-section {
+      background: #fffbeb;
+      border: 1.5px solid #fde68a;
+      border-radius: 12px;
+      padding: 13px 15px;
+      margin-bottom: 18px;
+    }
+    .api-section label { color: #92400e; }
+    .api-section input { background: white; border-color: #fcd34d; font-family: monospace; font-size: 12px; }
+    .api-section .api-note { font-size: 11px; color: #b45309; margin-top: 5px; }
+
+    .generate-btn {
+      width: 100%;
+      padding: 13px;
+      background: linear-gradient(135deg, #4285f4, #1a73e8);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .generate-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(66,133,244,0.4);
+    }
+    .generate-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    /* ---- OUTPUT TABS ---- */
+    .output-wrapper { display: flex; flex-direction: column; gap: 0; }
+
+    .tab-bar {
+      display: flex;
+      gap: 0;
+      background: white;
+      border-radius: 16px 16px 0 0;
+      border-bottom: 2px solid #e8edf5;
+      padding: 0 20px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    .tab-btn {
+      padding: 14px 20px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #999;
+      border: none;
+      background: none;
+      cursor: pointer;
+      border-bottom: 2.5px solid transparent;
+      margin-bottom: -2px;
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover { color: #4285f4; }
+    .tab-btn.active { color: #4285f4; border-bottom-color: #4285f4; }
+    .tab-badge {
+      background: #e8f0fe;
+      color: #4285f4;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 10px;
+    }
+
+    .tab-panel {
+      display: none;
+      background: #f8f9fc;
+      border-radius: 0 0 16px 16px;
+      padding: 20px;
+      min-height: 300px;
+    }
+    .tab-panel.active { display: block; }
+
+    /* ---- OUTPUT SECTIONS ---- */
+    .output-placeholder {
+      background: white;
+      border-radius: 16px;
+      padding: 50px 24px;
+      text-align: center;
+      color: #aaa;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    .output-placeholder .icon { font-size: 40px; margin-bottom: 12px; opacity: 0.5; }
+    .output-placeholder p { font-size: 13px; }
+
+    .output-section {
+      background: white;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      margin-bottom: 16px;
+    }
+    .output-section:last-child { margin-bottom: 0; }
+
+    .output-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .output-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #666;
+    }
+
+    .copy-all-btn {
+      background: #f0f6ff;
+      color: #4285f4;
+      border: 1.5px solid #d0e4ff;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .copy-all-btn:hover { background: #4285f4; color: white; border-color: #4285f4; }
+
+    .ad-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1.5px solid #f0f0f0;
+      margin-bottom: 7px;
+      gap: 10px;
+    }
+    .ad-item:hover { border-color: #d0e4ff; background: #fafcff; }
+    .ad-text { font-size: 13px; color: #1a1a2e; flex: 1; line-height: 1.4; }
+    .ad-item-right { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+
+    .char-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 20px;
+      min-width: 36px;
+      text-align: center;
+    }
+    .char-ok { background: #d1fae5; color: #065f46; }
+    .char-warn { background: #fef3c7; color: #92400e; }
+    .char-over { background: #fee2e2; color: #991b1b; }
+
+    .copy-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #ccc;
+      font-size: 15px;
+      padding: 3px 5px;
+      border-radius: 5px;
+      transition: all 0.15s;
+    }
+    .copy-btn:hover { color: #4285f4; background: #f0f6ff; }
+    .copy-btn.copied { color: #10b981; }
+
+    /* ---- KEYWORDS ---- */
+    .kw-group { margin-bottom: 18px; }
+    .kw-group-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #888;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .kw-group-count {
+      background: #f0f0f0;
+      color: #666;
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 10px;
+    }
+    .kw-table { width: 100%; border-collapse: collapse; }
+    .kw-table th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 600;
+      color: #999;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 6px 10px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .kw-table td {
+      padding: 7px 10px;
+      font-size: 13px;
+      border-bottom: 1px solid #f8f8f8;
+    }
+    .kw-table tr:last-child td { border-bottom: none; }
+    .kw-table tr:hover td { background: #fafcff; }
+
+    .match-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+    .match-exact { background: #e8f0fe; color: #1a73e8; }
+    .match-phrase { background: #fce8f3; color: #c026d3; }
+    .match-broad { background: #fef3c7; color: #b45309; }
+
+    .neg-keyword {
+      display: inline-block;
+      background: #fee2e2;
+      color: #991b1b;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin: 3px;
+    }
+
+    /* ---- EXPORT BAR ---- */
+    .export-bar {
+      background: white;
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      margin-bottom: 16px;
+    }
+    .export-bar-label { font-size: 13px; font-weight: 600; color: #555; }
+    .export-bar-label span { color: #999; font-weight: 400; font-size: 12px; margin-left: 6px; }
+    .export-btns { display: flex; gap: 8px; }
+
+    .export-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1.5px solid;
+      transition: all 0.15s;
+    }
+    .export-btn-ads {
+      background: #e8f0fe;
+      color: #1a73e8;
+      border-color: #c5d8fc;
+    }
+    .export-btn-ads:hover { background: #1a73e8; color: white; border-color: #1a73e8; }
+    .export-btn-kw {
+      background: #f0fdf4;
+      color: #16a34a;
+      border-color: #bbf7d0;
+    }
+    .export-btn-kw:hover { background: #16a34a; color: white; border-color: #16a34a; }
+
+    /* ---- STATS ---- */
+    .stats-bar {
+      display: flex;
+      gap: 12px;
+      padding: 12px 16px;
+      background: #f8f9ff;
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+    .stat { text-align: center; flex: 1; }
+    .stat-num { font-size: 18px; font-weight: 800; color: #4285f4; }
+    .stat-label { font-size: 10px; color: #999; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    /* ---- PREVIEW ---- */
+    .google-preview {
+      border: 1.5px solid #e0e0e0;
+      border-radius: 10px;
+      padding: 14px 16px;
+      background: white;
+    }
+    .preview-url { font-size: 12px; color: #3c4043; margin-bottom: 3px; }
+    .preview-title { font-size: 15px; color: #1a0dab; font-weight: 400; margin-bottom: 3px; line-height: 1.3; }
+    .preview-desc { font-size: 13px; color: #4d5156; line-height: 1.5; }
+    .preview-ad-label {
+      display: inline-block;
+      font-size: 10px;
+      color: #3c4043;
+      border: 1px solid #3c4043;
+      border-radius: 3px;
+      padding: 1px 4px;
+      margin-right: 4px;
+      font-weight: 600;
+    }
+
+    /* ---- LOADING ---- */
+    .loading-state { text-align: center; padding: 48px 20px; color: #888; }
+    .spinner {
+      width: 34px; height: 34px;
+      border: 3px solid #e0e0e0;
+      border-top-color: #4285f4;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 14px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .error-box {
+      background: #fee2e2;
+      border: 1.5px solid #fca5a5;
+      border-radius: 12px;
+      padding: 13px 15px;
+      color: #991b1b;
+      font-size: 13px;
+    }
+
+    .campaign-name-field {
+      background: #f0fdf4;
+      border: 1.5px solid #bbf7d0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+    .campaign-name-field label { color: #15803d; }
+    .campaign-name-field input { background: white; border-color: #86efac; }
+
+    @media (max-width: 800px) {
+      .container { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🏠</div>
+  <div>
+    <h1>Roofing Google Ads Campaign Builder</h1>
+    <p>Generate RSA copy + keywords + CSV export in one click</p>
+  </div>
+  <div class="badge">Google Ads</div>
+</header>
+
+<div class="container">
+
+  <!-- LEFT: Input Form -->
+  <div>
+    <div class="card">
+      <div class="card-title">Campaign Details</div>
+
+      <div class="api-section">
+        <label for="apiKey">🔑 Claude API Key</label>
+        <input type="password" id="apiKey" placeholder="sk-ant-api03-..." autocomplete="off"/>
+        <p class="api-note">Your key stays in your browser only — never stored or shared.</p>
+      </div>
+
+      <div class="campaign-name-field">
+        <label for="campaignName">Campaign Name <span class="hint">(used in CSV export)</span></label>
+        <input type="text" id="campaignName" placeholder="e.g. Dallas Roofing - Brand"/>
+      </div>
+
+      <div class="form-group">
+        <label for="companyName">Company Name</label>
+        <input type="text" id="companyName" placeholder="e.g. Summit Roofing Co."/>
+      </div>
+
+      <div class="form-group">
+        <label for="serviceArea">Service Area <span class="hint">(city + state)</span></label>
+        <input type="text" id="serviceArea" placeholder="e.g. Dallas, TX"/>
+      </div>
+
+      <div class="form-group">
+        <label for="primaryService">Primary Service</label>
+        <select id="primaryService">
+          <option value="roof replacement">Roof Replacement</option>
+          <option value="roof repair">Roof Repair</option>
+          <option value="storm damage repair">Storm Damage Repair</option>
+          <option value="roof inspection">Roof Inspection</option>
+          <option value="new construction roofing">New Construction Roofing</option>
+          <option value="commercial roofing">Commercial Roofing</option>
+          <option value="emergency roofing">Emergency Roofing</option>
+          <option value="all roofing services">All Roofing Services</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Selling Points <span class="hint">(select all that apply)</span></label>
+        <div class="checkbox-grid" id="sellingPoints">
+          <label class="checkbox-item checked" onclick="toggleCheck(this)">
+            <input type="checkbox" value="Licensed & Insured" checked/> Licensed & Insured
+          </label>
+          <label class="checkbox-item checked" onclick="toggleCheck(this)">
+            <input type="checkbox" value="Free Estimates" checked/> Free Estimates
+          </label>
+          <label class="checkbox-item" onclick="toggleCheck(this)">
+            <input type="checkbox" value="Same-Day Service"/> Same-Day Service
+          </label>
+          <label class="checkbox-item" onclick="toggleCheck(this)">
+            <input type="checkbox" value="Financing Available"/> Financing Available
+          </label>
+          <label class="checkbox-item" onclick="toggleCheck(this)">
+            <input type="checkbox" value="Lifetime Warranty"/> Lifetime Warranty
+          </label>
+          <label class="checkbox-item" onclick="toggleCheck(this)">
+            <input type="checkbox" value="Family Owned"/> Family Owned
+          </label>
+          <label class="checkbox-item" onclick="toggleCheck(this)">
+            <input type="checkbox" value="5-Star Reviews"/> 5-Star Reviews
+          </label>
+          <label class="checkbox-item" onclick="toggleCheck(this)">
+            <input type="checkbox" value="Insurance Claims Help"/> Insurance Claims
+          </label>
+          <label class="checkbox-item" onclick="toggleCheck(this)">
+            <input type="checkbox" value="24/7 Emergency Service"/> 24/7 Emergency
+          </label>
+          <label class="checkbox-item" onclick="toggleCheck(this)">
+            <input type="checkbox" value="20+ Years Experience"/> 20+ Years Exp.
+          </label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="specialOffer">Special Offer <span class="hint">(optional)</span></label>
+        <input type="text" id="specialOffer" placeholder="e.g. 10% off, free gutters with replacement"/>
+      </div>
+
+      <div class="form-group">
+        <label for="finalUrl">Final URL <span class="hint">(for CSV export)</span></label>
+        <input type="text" id="finalUrl" placeholder="https://yoursite.com/roofing"/>
+      </div>
+
+      <div class="form-group">
+        <label for="tone">Ad Tone</label>
+        <select id="tone">
+          <option value="urgent and action-oriented">Urgent & Action-Oriented</option>
+          <option value="professional and trustworthy">Professional & Trustworthy</option>
+          <option value="friendly and local">Friendly & Local</option>
+          <option value="competitive and value-focused">Competitive & Value-Focused</option>
+        </select>
+      </div>
+
+      <hr class="divider"/>
+
+      <button class="generate-btn" onclick="generateAll()" id="generateBtn">
+        <span id="btnIcon">⚡</span>
+        <span id="btnText">Generate Campaign</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- RIGHT: Output -->
+  <div class="output-wrapper" id="outputWrapper">
+    <div style="background:white;border-radius:16px;padding:60px 24px;text-align:center;color:#aaa;box-shadow:0 1px 4px rgba(0,0,0,0.06);">
+      <div style="font-size:42px;margin-bottom:12px;opacity:0.4">🚀</div>
+      <p style="font-size:14px;">Fill in your details and click <strong>Generate Campaign</strong><br/>to build your ad copy and keyword list.</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // Init checkbox states
+  document.querySelectorAll('.checkbox-item input:checked').forEach(cb => {
+    cb.closest('.checkbox-item').classList.add('checked');
+  });
+
+  function toggleCheck(label) {
+    const cb = label.querySelector('input[type="checkbox"]');
+    setTimeout(() => label.classList.toggle('checked', cb.checked), 0);
+  }
+
+  function getSelectedPoints() {
+    return Array.from(document.querySelectorAll('#sellingPoints input:checked')).map(cb => cb.value);
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function charClass(len, max) {
+    if (len > max) return 'char-over';
+    if (len > max * 0.9) return 'char-warn';
+    return 'char-ok';
+  }
+
+  function copyText(btn, text) {
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = '✓';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = '⎘'; btn.classList.remove('copied'); }, 1500);
+    });
+  }
+
+  function copyAllItems(items) {
+    navigator.clipboard.writeText(items.join('\n'));
+    const btn = event.currentTarget;
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = 'Copy All', 1500);
+  }
+
+  function hardTruncate(text, maxLen) {
+    if (text.length <= maxLen) return text;
+    const cut = text.slice(0, maxLen);
+    const lastSpace = cut.lastIndexOf(' ');
+    return (lastSpace > maxLen * 0.7 ? cut.slice(0, lastSpace) : cut).trim();
+  }
+
+  // --- API helpers ---
+  let _apiKey = '';
+
+  async function callClaude(prompt, maxTokens = 1600) {
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': _apiKey,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true'
+      },
+      body: JSON.stringify({
+        model: 'claude-haiku-4-5-20251001',
+        max_tokens: maxTokens,
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+    if (!response.ok) {
+      const err = await response.json();
+      throw new Error(err.error?.message || `API error ${response.status}`);
+    }
+    const data = await response.json();
+    return data.content[0].text;
+  }
+
+  function parseList(text) {
+    return text.trim().split('\n')
+      .map(line => { const m = line.match(/^\d+\.\s+(.+)/); return m ? m[1].trim() : null; })
+      .filter(Boolean);
+  }
+
+  async function fixOverLimit(items, maxLen, type) {
+    let result = [...items];
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const over = result.map((t,i) => ({t,i})).filter(({t}) => t.length > maxLen);
+      if (over.length === 0) return result;
+      const isDesc = maxLen === 90;
+      const guidance = isDesc
+        ? `90 characters is ~12-15 words. Example (84 chars): "Dallas homeowners trust us for roof repairs. Free estimate — call us today!"`
+        : `30 chars is ~4-5 short words. Example (26 chars): "Dallas Roof Repair Experts"`;
+      const fixPrompt = `Fix these Google Ads ${type} — they EXCEED the ${maxLen}-char limit. Google rejects anything over ${maxLen} chars.
+
+${guidance}
+
+Rewrite each to be ${maxLen} chars or FEWER. Count every character including spaces. When in doubt, cut more.
+
+${over.map(({t},n) => `${n+1}. "${t}" — ${t.length} chars, needs to be ≤${maxLen}`).join('\n')}
+
+Return ONLY the fixed versions numbered the same way. No quotes, no explanations.`;
+      const fixText = await callClaude(fixPrompt, 800);
+      const fixed = parseList(fixText);
+      over.forEach(({i},n) => {
+        if (fixed[n]) result[i] = fixed[n].replace(/^["']|["']$/g,'').trim();
+      });
+    }
+    return result.map(t => hardTruncate(t, maxLen));
+  }
+
+  // --- Ad Copy prompt ---
+  function buildAdPrompt(companyName, serviceArea, service, sellingPoints, offer, tone) {
+    return `You are a Google Ads expert writing RSA copy for a roofing company. Character limits are ABSOLUTE.
+
+Company: ${companyName}
+Service Area: ${serviceArea}
+Primary Service: ${service}
+Selling Points: ${sellingPoints.join(', ') || 'none'}
+Special Offer: ${offer || 'none'}
+Tone: ${tone}
+
+Generate EXACTLY 15 headlines and EXACTLY 4 descriptions.
+
+HEADLINE RULES (30 chars MAX — every letter, space, punctuation counts):
+- 30 chars fits ~4-5 short words
+- Valid examples: "Dallas Roof Experts" (19✓), "Free Estimate Today" (19✓), "Storm Damage Repair" (19✓)
+- Count carefully. If unsure, make it shorter.
+- No exclamation marks (Google policy), no ALL CAPS
+
+DESCRIPTION RULES (90 chars MAX):
+- Include service area, key benefit, and call to action
+- ~12-15 words total
+
+Include varied angles: service type, location, urgency, trust, offer, CTA.
+
+Return ONLY this exact format:
+
+HEADLINES:
+1. [headline]
+2. [headline]
+3. [headline]
+4. [headline]
+5. [headline]
+6. [headline]
+7. [headline]
+8. [headline]
+9. [headline]
+10. [headline]
+11. [headline]
+12. [headline]
+13. [headline]
+14. [headline]
+15. [headline]
+
+DESCRIPTIONS:
+1. [description]
+2. [description]
+3. [description]
+4. [description]`;
+  }
+
+  // --- Keyword prompt ---
+  function buildKeywordPrompt(companyName, serviceArea, service, sellingPoints) {
+    const city = serviceArea.split(',')[0].trim();
+    return `You are a Google Ads keyword specialist building a local campaign for a roofing company.
+
+Company: ${companyName}
+City/Area: ${serviceArea}
+Primary Service: ${service}
+Selling Points: ${sellingPoints.join(', ') || 'none'}
+
+Generate a comprehensive local keyword list organized into 4 ad groups. For each keyword provide all 3 match types.
+
+AD GROUPS:
+1. Service + Location (main service keywords with city)
+2. Urgency / Emergency (storm, leak, damage keywords)
+3. Trust / Commercial Intent (best, top, reviews, cost, price)
+4. General Roofing (broader category terms)
+
+For each keyword, output all 3 match types:
+- Exact: [keyword]
+- Phrase: "keyword"
+- Broad: keyword
+
+Also provide 10 negative keywords (things you DON'T want clicks for).
+
+Return ONLY this exact format:
+
+AD GROUP 1: Service + Location
+1. [keyword text]
+2. [keyword text]
+3. [keyword text]
+4. [keyword text]
+5. [keyword text]
+
+AD GROUP 2: Urgency / Emergency
+1. [keyword text]
+2. [keyword text]
+3. [keyword text]
+4. [keyword text]
+5. [keyword text]
+
+AD GROUP 3: Trust / Commercial Intent
+1. [keyword text]
+2. [keyword text]
+3. [keyword text]
+4. [keyword text]
+5. [keyword text]
+
+AD GROUP 4: General Roofing
+1. [keyword text]
+2. [keyword text]
+3. [keyword text]
+4. [keyword text]
+5. [keyword text]
+
+NEGATIVE KEYWORDS:
+1. [negative keyword]
+2. [negative keyword]
+3. [negative keyword]
+4. [negative keyword]
+5. [negative keyword]
+6. [negative keyword]
+7. [negative keyword]
+8. [negative keyword]
+9. [negative keyword]
+10. [negative keyword]
+
+Keep keywords concise and relevant to ${city}. Include the city name naturally in keywords where it makes sense.`;
+  }
+
+  // --- Parse keywords from output ---
+  function parseKeywords(text, serviceArea) {
+    const city = serviceArea.split(',')[0].trim().toLowerCase();
+    const groups = {};
+    const negatives = [];
+
+    const groupNames = [
+      'Service + Location',
+      'Urgency / Emergency',
+      'Trust / Commercial Intent',
+      'General Roofing'
+    ];
+
+    const groupPatterns = [
+      /AD GROUP 1:.*?\n([\s\S]*?)(?=AD GROUP 2:|NEGATIVE|$)/i,
+      /AD GROUP 2:.*?\n([\s\S]*?)(?=AD GROUP 3:|NEGATIVE|$)/i,
+      /AD GROUP 3:.*?\n([\s\S]*?)(?=AD GROUP 4:|NEGATIVE|$)/i,
+      /AD GROUP 4:.*?\n([\s\S]*?)(?=NEGATIVE|$)/i
+    ];
+
+    groupPatterns.forEach((pattern, i) => {
+      const match = text.match(pattern);
+      if (match) {
+        groups[groupNames[i]] = parseList(match[1]).slice(0, 5);
+      }
+    });
+
+    const negMatch = text.match(/NEGATIVE KEYWORDS?:.*?\n([\s\S]*?)$/i);
+    if (negMatch) {
+      parseList(negMatch[1]).slice(0, 10).forEach(kw => negatives.push(kw));
+    }
+
+    return { groups, negatives };
+  }
+
+  // --- Render ad copy tab ---
+  function buildAdItem(text, maxLen) {
+    const len = text.length;
+    const div = document.createElement('div');
+    div.className = 'ad-item';
+    div.innerHTML = `
+      <span class="ad-text">${escapeHtml(text)}</span>
+      <div class="ad-item-right">
+        <span class="char-badge ${charClass(len, maxLen)}">${len}/${maxLen}</span>
+        <button class="copy-btn" title="Copy" onclick="copyText(this, ${JSON.stringify(text)})">⎘</button>
+      </div>`;
+    return div;
+  }
+
+  function renderAdTab(headlines, descriptions) {
+    const container = document.createElement('div');
+
+    // Stats
+    const stats = document.createElement('div');
+    stats.className = 'stats-bar';
+    stats.innerHTML = `
+      <div class="stat"><div class="stat-num">${headlines.length}</div><div class="stat-label">Headlines</div></div>
+      <div class="stat"><div class="stat-num">${descriptions.length}</div><div class="stat-label">Descriptions</div></div>
+      <div class="stat"><div class="stat-num">${headlines.filter(h=>h.length<=30).length}</div><div class="stat-label">Headlines ✓</div></div>
+      <div class="stat"><div class="stat-num">${descriptions.filter(d=>d.length<=90).length}</div><div class="stat-label">Descs ✓</div></div>`;
+    container.appendChild(stats);
+
+    // Headlines
+    const hlSec = document.createElement('div');
+    hlSec.className = 'output-section';
+    const hlHeader = document.createElement('div');
+    hlHeader.className = 'output-header';
+    hlHeader.innerHTML = `<div class="output-title">Headlines <span style="color:#bbb;font-weight:400;font-size:11px">max 30 chars</span></div>`;
+    const hlCopy = document.createElement('button');
+    hlCopy.className = 'copy-all-btn';
+    hlCopy.textContent = 'Copy All';
+    hlCopy.addEventListener('click', function() { copyAllItems.call(this, headlines); });
+    hlHeader.appendChild(hlCopy);
+    hlSec.appendChild(hlHeader);
+    headlines.forEach(h => hlSec.appendChild(buildAdItem(h, 30)));
+    container.appendChild(hlSec);
+
+    // Descriptions
+    const descSec = document.createElement('div');
+    descSec.className = 'output-section';
+    const descHeader = document.createElement('div');
+    descHeader.className = 'output-header';
+    descHeader.innerHTML = `<div class="output-title">Descriptions <span style="color:#bbb;font-weight:400;font-size:11px">max 90 chars</span></div>`;
+    const descCopy = document.createElement('button');
+    descCopy.className = 'copy-all-btn';
+    descCopy.textContent = 'Copy All';
+    descCopy.addEventListener('click', function() { copyAllItems.call(this, descriptions); });
+    descHeader.appendChild(descCopy);
+    descSec.appendChild(descHeader);
+    descriptions.forEach(d => descSec.appendChild(buildAdItem(d, 90)));
+    container.appendChild(descSec);
+
+    // Preview
+    const prevSec = document.createElement('div');
+    prevSec.className = 'output-section';
+    prevSec.innerHTML = `
+      <div class="output-header"><div class="output-title">Sample Preview</div></div>
+      <div class="google-preview">
+        <div class="preview-url"><span class="preview-ad-label">Ad</span> yourdomain.com</div>
+        <div class="preview-title">${escapeHtml(headlines.slice(0,3).join(' | '))}</div>
+        <div class="preview-desc">${escapeHtml(descriptions[0] || '')}</div>
+      </div>`;
+    container.appendChild(prevSec);
+
+    return container;
+  }
+
+  // --- Render keywords tab ---
+  function renderKeywordsTab(kwData) {
+    const container = document.createElement('div');
+    const matchTypes = ['Exact', 'Phrase', 'Broad'];
+
+    Object.entries(kwData.groups).forEach(([groupName, keywords]) => {
+      if (!keywords || keywords.length === 0) return;
+
+      const sec = document.createElement('div');
+      sec.className = 'output-section';
+
+      const hdr = document.createElement('div');
+      hdr.className = 'output-header';
+      hdr.innerHTML = `<div class="output-title">${escapeHtml(groupName)} <span class="kw-group-count">${keywords.length * 3} keywords</span></div>`;
+      sec.appendChild(hdr);
+
+      const table = document.createElement('table');
+      table.className = 'kw-table';
+      table.innerHTML = `<thead><tr><th>Keyword</th><th>Match Type</th></tr></thead>`;
+      const tbody = document.createElement('tbody');
+
+      keywords.forEach(kw => {
+        matchTypes.forEach(matchType => {
+          let display, formatted;
+          if (matchType === 'Exact') {
+            formatted = `[${kw}]`;
+            display = `<span class="match-badge match-exact">Exact</span>`;
+          } else if (matchType === 'Phrase') {
+            formatted = `"${kw}"`;
+            display = `<span class="match-badge match-phrase">Phrase</span>`;
+          } else {
+            formatted = kw;
+            display = `<span class="match-badge match-broad">Broad</span>`;
+          }
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td style="display:flex;align-items:center;gap:8px;">
+              <span>${escapeHtml(formatted)}</span>
+              <button class="copy-btn" style="font-size:12px" onclick="copyText(this, ${JSON.stringify(formatted)})">⎘</button>
+            </td>
+            <td>${display}</td>`;
+          tbody.appendChild(tr);
+        });
+      });
+
+      table.appendChild(tbody);
+      sec.appendChild(table);
+      container.appendChild(sec);
+    });
+
+    // Negatives
+    if (kwData.negatives && kwData.negatives.length > 0) {
+      const negSec = document.createElement('div');
+      negSec.className = 'output-section';
+      negSec.innerHTML = `<div class="output-header"><div class="output-title">Negative Keywords</div></div>
+        <div style="padding:4px 0">${kwData.negatives.map(n => `<span class="neg-keyword">-${escapeHtml(n)}</span>`).join('')}</div>`;
+      container.appendChild(negSec);
+    }
+
+    return container;
+  }
+
+  // --- CSV Export ---
+  function downloadCsv(content, filename) {
+    const blob = new Blob([content], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function exportAdsCsv(campaignName, headlines, descriptions, finalUrl) {
+    const adGroup = campaignName || 'Ad Group 1';
+    const url = finalUrl || '';
+    let rows = [['Campaign','Ad Group','Ad type','Status','Final URL',
+      ...Array.from({length:15},(_,i)=>`Headline ${i+1}`),
+      ...Array.from({length:4},(_,i)=>`Description ${i+1}`),
+      'Path 1','Path 2']];
+
+    const hls = [...headlines];
+    while (hls.length < 15) hls.push('');
+    const descs = [...descriptions];
+    while (descs.length < 4) descs.push('');
+
+    rows.push([adGroup, adGroup, 'Responsive search ad', 'Enabled', url,
+      ...hls, ...descs, '', '']);
+
+    const csv = rows.map(r => r.map(cell => `"${String(cell).replace(/"/g,'""')}"`).join(',')).join('\n');
+    downloadCsv(csv, `${(campaignName||'campaign').replace(/\s+/g,'_')}_ads.csv`);
+  }
+
+  function exportKeywordsCsv(campaignName, kwData) {
+    let rows = [['Campaign','Ad Group','Keyword','Match Type','Max CPC','Status']];
+    const camp = campaignName || 'Campaign';
+
+    Object.entries(kwData.groups).forEach(([groupName, keywords]) => {
+      keywords.forEach(kw => {
+        rows.push([camp, groupName, `[${kw}]`, 'Exact', '', 'Enabled']);
+        rows.push([camp, groupName, `"${kw}"`, 'Phrase', '', 'Enabled']);
+        rows.push([camp, groupName, kw, 'Broad', '', 'Enabled']);
+      });
+    });
+
+    if (kwData.negatives && kwData.negatives.length > 0) {
+      kwData.negatives.forEach(kw => {
+        rows.push([camp, '', kw, 'Negative Exact', '', 'Enabled']);
+      });
+    }
+
+    const csv = rows.map(r => r.map(cell => `"${String(cell).replace(/"/g,'""')}"`).join(',')).join('\n');
+    downloadCsv(csv, `${(campaignName||'campaign').replace(/\s+/g,'_')}_keywords.csv`);
+  }
+
+  // --- Main generate function ---
+  let _headlines = [], _descriptions = [], _kwData = {};
+
+  async function generateAll() {
+    _apiKey = document.getElementById('apiKey').value.trim();
+    const campaignName = document.getElementById('campaignName').value.trim();
+    const companyName  = document.getElementById('companyName').value.trim();
+    const serviceArea  = document.getElementById('serviceArea').value.trim();
+    const service      = document.getElementById('primaryService').value;
+    const tone         = document.getElementById('tone').value;
+    const offer        = document.getElementById('specialOffer').value.trim();
+    const finalUrl     = document.getElementById('finalUrl').value.trim();
+    const sellingPoints = getSelectedPoints();
+
+    if (!_apiKey) { alert('Please enter your Claude API key.'); return; }
+    if (!companyName || !serviceArea) { alert('Please enter a company name and service area.'); return; }
+
+    const btn = document.getElementById('generateBtn');
+    btn.disabled = true;
+    document.getElementById('btnIcon').textContent = '';
+    document.getElementById('btnText').textContent = 'Generating...';
+
+    const wrapper = document.getElementById('outputWrapper');
+    wrapper.innerHTML = `<div style="background:white;border-radius:16px;padding:60px 24px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,0.06)">
+      <div class="spinner" style="margin:0 auto 16px"></div>
+      <p id="loadingMsg" style="color:#888;font-size:14px">Writing ad copy...</p>
+    </div>`;
+
+    try {
+      // Run ad copy and keywords in parallel
+      const setMsg = msg => { const el = document.getElementById('loadingMsg'); if (el) el.textContent = msg; };
+
+      const adPromise = callClaude(buildAdPrompt(companyName, serviceArea, service, sellingPoints, offer, tone), 1600);
+      const kwPromise = callClaude(buildKeywordPrompt(companyName, serviceArea, service, sellingPoints), 1400);
+
+      setMsg('Writing ad copy and keywords...');
+      const [adRaw, kwRaw] = await Promise.all([adPromise, kwPromise]);
+
+      // Parse ad copy
+      let headlines = [], descriptions = [];
+      const hlMatch = adRaw.match(/HEADLINES:([\s\S]*?)DESCRIPTIONS:/);
+      const descMatch = adRaw.match(/DESCRIPTIONS:([\s\S]*?)$/);
+      if (hlMatch) headlines = parseList(hlMatch[1]);
+      if (descMatch) descriptions = parseList(descMatch[1]);
+      if (headlines.length === 0) throw new Error('Could not parse ad copy. Please try again.');
+
+      // Fix over-limit items
+      const overHL = headlines.filter(h => h.length > 30).length;
+      const overDesc = descriptions.filter(d => d.length > 90).length;
+      if (overHL > 0 || overDesc > 0) {
+        setMsg(`Fixing ${overHL + overDesc} over-limit item(s)...`);
+        if (overHL > 0) headlines = await fixOverLimit(headlines, 30, 'headlines');
+        if (overDesc > 0) descriptions = await fixOverLimit(descriptions, 90, 'descriptions');
+      }
+
+      // Parse keywords
+      const kwData = parseKeywords(kwRaw, serviceArea);
+
+      // Store for CSV export
+      _headlines = headlines;
+      _descriptions = descriptions;
+      _kwData = kwData;
+
+      // Count total keywords
+      const totalKws = Object.values(kwData.groups).reduce((s, arr) => s + (arr ? arr.length * 3 : 0), 0);
+
+      // Build output UI
+      wrapper.innerHTML = '';
+
+      // Export bar
+      const exportBar = document.createElement('div');
+      exportBar.className = 'export-bar';
+      exportBar.innerHTML = `
+        <div>
+          <div class="export-bar-label">Export to Google Ads Editor <span>Import CSV directly — no copy/paste needed</span></div>
+        </div>
+        <div class="export-btns">
+          <button class="export-btn export-btn-ads" onclick="exportAdsCsv(${JSON.stringify(campaignName)}, _headlines, _descriptions, ${JSON.stringify(finalUrl)})">
+            📄 Ad Copy CSV
+          </button>
+          <button class="export-btn export-btn-kw" onclick="exportKeywordsCsv(${JSON.stringify(campaignName)}, _kwData)">
+            🔑 Keywords CSV
+          </button>
+        </div>`;
+      wrapper.appendChild(exportBar);
+
+      // Tabs
+      const tabBar = document.createElement('div');
+      tabBar.className = 'tab-bar';
+      tabBar.innerHTML = `
+        <button class="tab-btn active" onclick="switchTab('adcopy', this)">📝 Ad Copy <span class="tab-badge">${headlines.length + descriptions.length}</span></button>
+        <button class="tab-btn" onclick="switchTab('keywords', this)">🔑 Keywords <span class="tab-badge">${totalKws + (kwData.negatives ? kwData.negatives.length : 0)}</span></button>`;
+      wrapper.appendChild(tabBar);
+
+      // Ad copy panel
+      const adPanel = document.createElement('div');
+      adPanel.className = 'tab-panel active';
+      adPanel.id = 'tab-adcopy';
+      adPanel.appendChild(renderAdTab(headlines, descriptions));
+      wrapper.appendChild(adPanel);
+
+      // Keywords panel
+      const kwPanel = document.createElement('div');
+      kwPanel.className = 'tab-panel';
+      kwPanel.id = 'tab-keywords';
+      kwPanel.appendChild(renderKeywordsTab(kwData));
+      wrapper.appendChild(kwPanel);
+
+    } catch (err) {
+      wrapper.innerHTML = `<div class="output-section error-box" style="border-radius:16px">❌ <strong>Error:</strong> ${escapeHtml(err.message)}</div>`;
+    }
+
+    btn.disabled = false;
+    document.getElementById('btnIcon').textContent = '⚡';
+    document.getElementById('btnText').textContent = 'Generate Campaign';
+  }
+
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + id).classList.add('active');
+  }
+
+  function primary_service_label(val) {
+    return val.charAt(0).toUpperCase() + val.slice(1);
+  }
+</script>
+</body>
+</html>
